@@ -60,7 +60,15 @@ with the phone’s serial number from the device list:
 ./scripts/android install SERIAL
 ```
 
+### Releases
+
+Slipway takes its version from git tags with [MinVer][minver]. Publish a
+GitHub release for a `vX.Y.Z` tag, such as `v0.1.0`, and the workflow builds a
+Release APK and attaches it to the release. Builds between tags are
+pre-releases, such as `0.1.1-alpha.0.3`.
+
 [dotnet]: https://dotnet.microsoft.com/download/dotnet/10.0
 [jdk]: https://learn.microsoft.com/java/openjdk/download
+[minver]: https://github.com/adamralph/minver
 [tools]: https://developer.android.com/studio#command-tools
 [usb]: https://developer.android.com/studio/debug/dev-options

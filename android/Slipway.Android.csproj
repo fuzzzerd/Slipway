@@ -8,16 +8,29 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <SupportedOSPlatformVersion>30</SupportedOSPlatformVersion>
     <ApplicationId>org.slipway.launcher</ApplicationId>
-    <ApplicationVersion>1</ApplicationVersion>
-    <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
     <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
     <AndroidPackageFormats>apk</AndroidPackageFormats>
     <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <!-- Versions come from git tags via MinVer. Until the first release is tagged, untagged
+         builds (local, pull requests) count up from the 0.1 line. -->
+    <MinVerMinimumMajorMinor>0.1</MinVerMinimumMajorMinor>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Avalonia" Version="12.2.2" />
     <PackageReference Include="Avalonia.Android" Version="12.2.2" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageReference Include="MinVer" Version="8.0.0" PrivateAssets="all" />
   </ItemGroup>
+  <!-- MinVer calculates the version while building, and the Android SDK snapshots these two
+       properties into the manifest early (in _GetAndroidPackageName), so MinVer must run before
+       that target rather than at its usual point before compilation. -->
+  <Target Name="SetAndroidVersion" DependsOnTargets="MinVer" BeforeTargets="_GetAndroidPackageName">
+    <PropertyGroup>
+      <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+      <!-- Android needs an integer versionCode that never decreases between releases.
+           major * 10000 + minor * 100 + patch achieves that as long as minor and patch stay below 100. -->
+      <ApplicationVersion>$([MSBuild]::Add($([MSBuild]::Multiply($(MinVerMajor), 10000)), $([MSBuild]::Add($([MSBuild]::Multiply($(MinVerMinor), 100)), $(MinVerPatch)))))</ApplicationVersion>
+    </PropertyGroup>
+  </Target>
 </Project>
