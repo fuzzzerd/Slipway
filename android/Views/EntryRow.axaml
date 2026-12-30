@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Slipway.ViewModels" x:Class="Slipway.Views.EntryRow" x:DataType="vm:EntryRowModel"
+             Height="62" Background="Transparent" AutomationProperties.Name="{Binding Text}">
+  <Grid>
+    <Grid ColumnDefinitions="Auto,*,Auto" HorizontalAlignment="Left" VerticalAlignment="Center"
+          IsVisible="{Binding IsEntry}">
+      <Grid VerticalAlignment="Center">
+        <Grid Width="{Binding IconSize}" Height="{Binding IconSize}" IsVisible="{Binding ShowIcon}" Margin="0,0,12,0">
+          <TextBlock Text="{Binding Fallback}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          <Image Source="{Binding Icon}" />
+        </Grid>
+        <Border IsVisible="{Binding HasBadge}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,11,0"
+                Background="#27232B" BorderBrush="White" BorderThickness="1" CornerRadius="7" Padding="1" Height="14">
+          <StackPanel Orientation="Horizontal" Spacing="1">
+            <PathIcon IsVisible="{Binding IsWork}" AutomationProperties.Name="Work profile" Foreground="White" Width="10" Height="10"
+                      Data="{x:Static vm:HomeState.WorkIcon}" />
+            <Ellipse IsVisible="{Binding IsOtherProfile}" AutomationProperties.Name="Other profile" Fill="White" Width="8" Height="8" />
+            <PathIcon IsVisible="{Binding IsShortcut}" AutomationProperties.Name="Pinned shortcut" Foreground="White" Width="10" Height="10"
+                      Data="M1,11 V7 Q1,3 5,3 H6 V0 L12,4 L6,8 V5 H5 Q3,5 3,7 V11 Z" />
+          </StackPanel>
+        </Border>
+      </Grid>
+      <TextBlock Grid.Column="1" FontSize="{Binding LabelSize}" FontWeight="Medium" Text="{Binding Text}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+      <Ellipse Grid.Column="2" IsVisible="{Binding HasDot}" AutomationProperties.Name="Has notifications" Width="10" Height="10"
+               Fill="#D94960" Stroke="White" StrokeThickness="1" VerticalAlignment="Center" Margin="6,0,0,0" />
+    </Grid>
+    <TextBlock IsVisible="{Binding !IsEntry}" Text="{Binding Text}" TextWrapping="Wrap" VerticalAlignment="Center" FontWeight="SemiBold" />
+  </Grid>
+</UserControl>

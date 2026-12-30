@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:Slipway.Views"
+             xmlns:vm="using:Slipway.ViewModels" x:Class="Slipway.Views.HomeView" x:DataType="vm:HomeViewModel"
+             Background="{Binding Palette.Background}" Foreground="{Binding Palette.Ink}">
+  <UserControl.Styles>
+    <Style Selector="Grid.wallpaper TextBlock">
+      <Setter Property="Effect">
+        <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="1.5" Opacity="0.7" />
+      </Setter>
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="MinHeight" Value="46" />
+    </Style>
+  </UserControl.Styles>
+  <Grid x:Name="Surface">
+    <Grid RowDefinitions="Auto,*" Margin="16,8,62,8" Classes.wallpaper="{Binding Palette.Wallpaper}">
+      <TextBox x:Name="SearchBox" IsVisible="{Binding State.Searching}" PlaceholderText="Search apps"
+               Text="{Binding Query, Mode=TwoWay}" FontSize="18" Margin="0,0,0,8" />
+      <Grid Grid.Row="1" RowDefinitions="Auto,*">
+        <views:GlancesView Margin="4,4,-40,6" IsVisible="{Binding State.IsHome}" />
+        <ScrollViewer Grid.Row="1" x:Name="Scroller" VerticalScrollBarVisibility="Hidden"
+                      DataContext="{Binding State}" DataContextChanged="ViewportChanged">
+          <views:EntryList x:Name="Entries" VerticalAlignment="Center" x:DataType="vm:HomeState" ItemsSource="{Binding Rows}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:EntryRowModel">
+                <views:EntryRow Focusable="{Binding IsEntry}" TapCommand="{Binding #Surface.((vm:HomeViewModel)DataContext).LaunchCommand}"
+                               HoldCommand="{Binding #Surface.((vm:HomeViewModel)DataContext).ShowActionsCommand}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </views:EntryList>
+        </ScrollViewer>
+      </Grid>
+    </Grid>
+    <views:AlphabetRail x:Name="Rail" Width="56" HorizontalAlignment="Right"
+                       Slots="{Binding State.Slots}" Selected="{Binding State.Selected}"
+                       ArcDepth="{Binding Settings.ArcDepth}" ArcSpread="{Binding Settings.ArcSpread}" Ink="{Binding Palette.Ink}"
+                       PreviewCommand="{Binding PreviewCommand}" ActivateCommand="{Binding ActivateCommand}"
+                       CancelCommand="{Binding CancelPreviewCommand}" />
+    <Grid Background="#88000000" IsVisible="{Binding Actions, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <Border Margin="24" Padding="16" CornerRadius="20" Background="{Binding Palette.Panel}" VerticalAlignment="Center">
+        <ScrollViewer DataContext="{Binding Actions}" DataContextChanged="ActionsChanged" KeyboardNavigation.TabNavigation="Cycle">
+          <StackPanel x:DataType="vm:EntryActions" Spacing="6">
+            <TextBlock Text="{Binding Title}" FontSize="22" TextWrapping="Wrap"
+                       Foreground="{Binding #Surface.((vm:HomeViewModel)DataContext).Palette.PanelText}" />
+            <ItemsControl ItemsSource="{Binding Choices}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:EntryAction">
+                  <Button Command="{Binding Run}" HorizontalAlignment="Stretch"
+                          Foreground="{Binding #Surface.((vm:HomeViewModel)DataContext).Palette.PanelText}">
+                    <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

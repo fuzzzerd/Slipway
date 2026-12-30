@@ -1,0 +1,16 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Slipway.SlipwayApp"
+             RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#A12441" />
+        <ColorPaletteResources x:Key="Dark" Accent="#D94960" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <Style Selector="UserControl">
+      <Setter Property="FontFamily" Value="Roboto, sans-serif" />
+    </Style>
+  </Application.Styles>
+</Application>

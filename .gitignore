@@ -1,0 +1,16 @@
+# .NET build output
+bin/
+obj/
+
+# Local IDE and OS files
+.vs/
+/.vscode/settings.json
+/.plans/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Local Android signing keys
+*.keystore
+*.jks

@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:Slipway.Views" xmlns:models="using:Slipway.Models" x:Class="Slipway.Views.GlancesView"
+             xmlns:vm="using:Slipway.ViewModels" x:DataType="vm:HomeViewModel" x:Name="Glances">
+  <UserControl.Styles>
+    <Style Selector="Button"><Setter Property="Foreground" Value="{Binding #Glances.Foreground}" /></Style>
+  </UserControl.Styles>
+  <StackPanel>
+    <Button FontWeight="Medium" IsVisible="{Binding Settings.ShowClock}"
+            HorizontalAlignment="Center" Command="{Binding OpenClockCommand}">
+      <TextBlock Text="{Binding ClockText}" FontSize="{Binding ClockSize}" />
+    </Button>
+    <Button FontWeight="Medium" IsVisible="{Binding Settings.ShowDailyActivity}"
+            Command="{Binding OpenActivityCommand}" HorizontalAlignment="Center">
+      <StackPanel Orientation="Horizontal" Spacing="14">
+        <TextBlock Text="{Binding Unlocks, StringFormat='{}{0} unlocks'}" />
+        <TextBlock Text="{Binding ScreenTime}" />
+      </StackPanel>
+    </Button>
+    <TextBlock Text="Usage Access is required." HorizontalAlignment="Center"
+               IsVisible="{Binding NeedsUsage}" />
+    <StackPanel IsVisible="{Binding Playback.Current, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <Button HorizontalAlignment="Stretch" Command="{Binding OpenPlayerCommand}" HorizontalContentAlignment="Stretch">
+        <Grid ColumnDefinitions="Auto,*">
+          <Image Source="{Binding Playback.Current.Artwork}" Width="44" Height="44" Margin="0,0,10,0" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock Text="{Binding Playback.Current.Title}" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding Playback.Current.Artist}" Opacity="0.8" TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+        </Grid>
+      </Button>
+      <views:PlaybackProgressBar Maximum="1" Height="3" DataContext="{Binding Playback.Current.Progress, FallbackValue={x:Null}}">
+        <views:PlaybackProgressBar.IsVisible>
+          <MultiBinding Converter="{x:Static BoolConverters.And}">
+            <Binding Path="#Glances.IsVisible" />
+            <Binding Path="." Converter="{x:Static ObjectConverters.IsNotNull}" />
+          </MultiBinding>
+        </views:PlaybackProgressBar.IsVisible>
+      </views:PlaybackProgressBar>
+      <ItemsControl ItemsSource="{Binding Playback.Current.Controls}" HorizontalAlignment="Center">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="models:NowPlayingControl">
+            <Button Content="{Binding Symbol}" AutomationProperties.Name="{Binding Kind}" Width="52"
+                    Command="{Binding #Glances.((vm:HomeViewModel)DataContext).InvokeControlCommand}"
+                    CommandParameter="{Binding}" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </StackPanel>
+</UserControl>

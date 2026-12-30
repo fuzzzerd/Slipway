@@ -1,0 +1,2 @@
+# Keep text files in LF on all platforms; let Git detect binary files.
+* text=auto eol=lf

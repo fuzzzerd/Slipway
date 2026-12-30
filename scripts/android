@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}}"
+if [[ -z ${JAVA_HOME:-} && -x $HOME/.local/share/jdk-21/bin/java ]]; then
+    export JAVA_HOME="$HOME/.local/share/jdk-21"
+fi
+if [[ -n ${DOTNET:-} ]]; then
+    dotnet_cmd=$DOTNET
+elif [[ -x $HOME/.dotnet/dotnet ]]; then
+    dotnet_cmd="$HOME/.dotnet/dotnet"
+else
+    dotnet_cmd=dotnet
+fi
+
+project=android/Slipway.Android.csproj
+apk=android/bin/Debug/net10.0-android36.0/org.slipway.launcher-Signed.apk
+adb="$ANDROID_HOME/platform-tools/adb"
+cmdline_tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+avd=SLIPWAY_API_36
+
+fail() { printf '%s\n' "$*" >&2; exit 1; }
+
+image_package() {
+    case "$(uname -m)" in
+        x86_64) printf '%s\n' 'system-images;android-36;google_apis;x86_64' ;;
+        aarch64|arm64) printf '%s\n' 'system-images;android-36;google_apis;arm64-v8a' ;;
+        *) fail "No emulator image configured for $(uname -m)." ;;
+    esac
+}
+
+require_adb() { [[ -x $adb ]] || fail 'ADB not found. Run ./scripts/android setup-sdk first.'; }
+
+case "${1:-help}" in
+    setup-sdk)
+        image=$(image_package)
+        packages=('platforms;android-36' 'build-tools;36.0.0' 'platform-tools' 'emulator' "$image")
+        if [[ -x $cmdline_tools/android ]]; then
+            for package in "${packages[@]}"; do
+                "$cmdline_tools/android" --no-metrics --sdk="$ANDROID_HOME" sdk install "${package//;/\/}"
+            done
+        elif [[ -x $cmdline_tools/sdkmanager ]]; then
+            "$cmdline_tools/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses
+            "$cmdline_tools/sdkmanager" --sdk_root="$ANDROID_HOME" "${packages[@]}"
+        else
+            fail "Android command-line tools not found at $cmdline_tools. See README.md."
+        fi
+        ;;
+    build)
+        [[ -f $ANDROID_HOME/platforms/android-36/android.jar ]] || fail 'Android platform 36 not found. Run ./scripts/android setup-sdk first.'
+        java_args=()
+        if [[ -n ${JAVA_HOME:-} ]]; then java_args=(-p:JavaSdkDirectory="$JAVA_HOME"); fi
+        "$dotnet_cmd" build "$project" -c Debug -p:AndroidSdkDirectory="$ANDROID_HOME" "${java_args[@]}"
+        [[ -f $apk ]] || fail "Signed debug APK not found at $apk."
+        printf '\nDebug APK: %s\n' "$apk"
+        ;;
+    emulator)
+        emulator="$ANDROID_HOME/emulator/emulator"
+        [[ -x $emulator && -x $cmdline_tools/avdmanager ]] || fail 'Emulator tools not found. Run ./scripts/android setup-sdk first.'
+        if ! "$emulator" -list-avds | grep -Fxq "$avd"; then
+            # The prompt asks whether to create a custom hardware profile, not about SDK licenses.
+            "$cmdline_tools/avdmanager" create avd --name "$avd" --package "$(image_package)" <<< 'no'
+        fi
+        shift
+        exec "$emulator" -avd "$avd" "$@"
+        ;;
+    devices)
+        require_adb
+        exec "$adb" devices -l
+        ;;
+    install)
+        require_adb
+        [[ -f $apk ]] || fail 'Debug APK not found. Run ./scripts/android build first.'
+        if [[ $# -eq 2 ]]; then
+            exec "$adb" -s "$2" install --no-incremental -r "$apk"
+        elif [[ $# -eq 1 ]]; then
+            exec "$adb" install --no-incremental -r "$apk"
+        else
+            fail 'Usage: ./scripts/android install [device-serial]'
+        fi
+        ;;
+    help|-h|--help)
+        printf '%s\n' 'Usage: ./scripts/android setup-sdk | build | emulator [options] | devices | install [device-serial]'
+        ;;
+    *) fail "Unknown command: $1. Run ./scripts/android help." ;;
+esac
