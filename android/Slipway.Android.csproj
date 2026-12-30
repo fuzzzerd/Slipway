@@ -11,6 +11,11 @@
     <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
     <AndroidPackageFormats>apk</AndroidPackageFormats>
     <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <!-- Debug builds run managed code through the Mono interpreter by default, which makes scrolling and
+         animation several times slower than Release. JIT instead so the debug build's performance reflects
+         what users see; Release stays AOT-compiled. This disables .NET hot reload, which needs the interpreter. -->
+    <AndroidUseInterpreter Condition="'$(Configuration)' == 'Debug'">false</AndroidUseInterpreter>
+    <AndroidAotMode Condition="'$(Configuration)' == 'Debug'">None</AndroidAotMode>
     <!-- Versions come from git tags via MinVer. Until the first release is tagged, untagged
          builds (local, pull requests) count up from the 0.1 line. -->
     <MinVerMinimumMajorMinor>0.1</MinVerMinimumMajorMinor>

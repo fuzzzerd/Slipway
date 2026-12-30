@@ -46,6 +46,15 @@ dotnet workload install android
 ./scripts/android emulator -port 5562 -no-snapshot -gpu swiftshader
 ```
 
+Debug builds JIT-compile managed code and Release builds AOT-compile it, so judge
+scrolling and animation performance on a Release build. It signs with the same debug
+key as `./scripts/android build`, so it installs over a debug build:
+
+```sh
+dotnet build android/Slipway.Android.csproj -c Release \
+  -p:AndroidSdkDirectory="${ANDROID_HOME:-$HOME/Android/Sdk}" -p:JavaSdkDirectory="$JAVA_HOME"
+```
+
 After Android boots, install Slipway from a second terminal:
 
 ```sh
