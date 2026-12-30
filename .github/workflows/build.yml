@@ -34,7 +34,10 @@ jobs:
         run: >-
           dotnet build android/Slipway.Android.csproj -c Release
           -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME"
+      # The artifact only hands the APK to the release job, which attaches it to the
+      # GitHub release. Pull request and branch builds upload nothing.
       - name: Name the APK after its version
+        if: github.event_name == 'release'
         run: |
           apk=android/bin/Release/net10.0-android36.0/org.slipway.launcher-Signed.apk
           version=$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$apk" \
@@ -42,10 +45,11 @@ jobs:
           mkdir dist
           cp "$apk" "dist/Slipway-$version.apk"
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'release'
         with:
           name: Slipway APK
           path: dist
-          retention-days: 14
+          retention-days: 3
 
   release:
     if: github.event_name == 'release'
