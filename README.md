@@ -55,6 +55,10 @@ dotnet build android/Slipway.Android.csproj -c Release \
   -p:AndroidSdkDirectory="${ANDROID_HOME:-$HOME/Android/Sdk}" -p:JavaSdkDirectory="$JAVA_HOME"
 ```
 
+Hot reload (`dotnet watch`) relies on the Mono interpreter, which debug builds
+no longer use. To try it, override the setting locally with
+`-p:AndroidUseInterpreter=true`.
+
 After Android boots, install Slipway from a second terminal:
 
 ```sh
