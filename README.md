@@ -3,6 +3,14 @@
 Slipway is a minimal launcher for Android 11 and later. Home shows your
 Favorites, date and time. Use the alphabet rail to find apps and shortcuts.
 
+| Favorites | Alphabet rail | Rail in motion |
+| :---: | :---: | :---: |
+| ![Home][home] | ![Previewing M][rail] | ![Full rail swipe][motion] |
+
+[home]: docs/screenshots/home.jpg
+[rail]: docs/screenshots/rail.jpg
+[motion]: docs/screenshots/rail.gif
+
 ## Getting started
 
 Select Slipway in Android’s **Settings → Apps → Default apps → Home app**.
