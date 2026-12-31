@@ -18,7 +18,9 @@ Select Slipway in Android’s **Settings → Apps → Default apps → Home app*
 - Tap a letter to jump to it, or drag along the rail to preview groups.
   Lift your finger to open a group.
 - Tap **Search apps** to find an app or shortcut by name.
-- Long-press an app or shortcut and choose **Add to favorites**.
+- Long-press an app or shortcut and choose **Add to favorites**. To leave the
+  list empty without the prompt to add one, turn on **Suppress favorite
+  instructions when empty** in Settings.
 - Hold **Settings** on the rail until the ring fills to open settings.
 
 ## Home glances

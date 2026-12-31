@@ -34,6 +34,7 @@ internal sealed class LauncherSettings : Java.Lang.Object, INotifyPropertyChange
     public bool ShowWallpaper { get => Flag(true); set => Write(value); }
     public bool SwipeDownForNotifications { get => Flag(true); set => Write(value); }
     public bool SeparateWorkApps { get => Flag(false); set => Write(value); }
+    public bool SuppressFavoriteInstructions { get => Flag(false); set => Write(value); }
 
     public ThemeChoice Theme { get => Choice<ThemeChoice>(); set => WriteChoice(value); }
     public AppLabelSize LabelSize { get => Choice<AppLabelSize>(); set => WriteChoice(value); }

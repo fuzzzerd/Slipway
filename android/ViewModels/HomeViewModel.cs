@@ -78,7 +78,8 @@ internal sealed partial class HomeViewModel : ObservableObject
             case nameof(Settings.Theme) or nameof(Settings.ShowWallpaper):
                 ApplyAppearance();
                 break;
-            case nameof(Settings.FavoriteEntryIds) or nameof(Settings.SeparateWorkApps) or nameof(Settings.LabelSize)
+            case nameof(Settings.FavoriteEntryIds) or nameof(Settings.SeparateWorkApps) or nameof(Settings.SuppressFavoriteInstructions)
+                or nameof(Settings.LabelSize)
                 or nameof(Settings.ShowHomeIcons) or nameof(Settings.ShowListIcons) or nameof(Settings.IconPack) or nameof(Settings.IconSizeDp):
                 RefreshEntries();
                 break;

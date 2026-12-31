@@ -89,6 +89,7 @@
                 <PathIcon Grid.Column="1" Width="8" Height="14" Margin="8,0" Data="M0,2 L2,0 L9,7 L2,14 L0,12 L5,7 Z" />
               </Grid>
             </Button>
+            <CheckBox Content="Suppress favorite instructions when empty" IsChecked="{Binding Settings.SuppressFavoriteInstructions, Mode=TwoWay}" />
             <CheckBox Content="Notification dots" IsChecked="{Binding Settings.NotificationDotsEnabled, Mode=TwoWay}" />
             <CheckBox Content="Now Playing" IsChecked="{Binding Settings.NowPlayingEnabled, Mode=TwoWay}" />
             <TextBlock TextWrapping="Wrap" IsVisible="{Binding NeedsNotifications}"

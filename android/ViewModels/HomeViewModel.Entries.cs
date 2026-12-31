@@ -55,7 +55,8 @@ internal sealed partial class HomeViewModel
 
         var source = state.Searching ? entries.Search(state.Query.Trim()) : entries.Favorites(Settings.FavoriteEntryIds);
         var results = source.Select(Create).ToArray();
-        if (results.Length > 0)
+        // Home explains how to add a favorite when none are set, unless the user suppressed the instructions.
+        if (results.Length > 0 || !state.Searching && Settings.SuppressFavoriteInstructions && entries.All.Count > 0)
         {
             return results;
         }
