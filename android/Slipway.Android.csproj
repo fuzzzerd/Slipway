@@ -16,6 +16,13 @@
          what users see; Release stays AOT-compiled. This disables .NET hot reload, which needs the interpreter. -->
     <AndroidUseInterpreter Condition="'$(Configuration)' == 'Debug'">false</AndroidUseInterpreter>
     <AndroidAotMode Condition="'$(Configuration)' == 'Debug'">None</AndroidAotMode>
+    <!-- Local builds of either configuration sign with the committed debug key, so they update each other on a
+         device regardless of which machine built them. Release builds use it until a release key is configured. -->
+    <AndroidKeyStore>True</AndroidKeyStore>
+    <AndroidSigningKeyStore>keystores/debug.keystore</AndroidSigningKeyStore>
+    <AndroidSigningStorePass>android</AndroidSigningStorePass>
+    <AndroidSigningKeyAlias>androiddebugkey</AndroidSigningKeyAlias>
+    <AndroidSigningKeyPass>android</AndroidSigningKeyPass>
     <!-- Versions come from git tags via MinVer. Until the first release is tagged, untagged
          builds (local, pull requests) count up from the 0.1 line. -->
     <MinVerMinimumMajorMinor>0.1</MinVerMinimumMajorMinor>

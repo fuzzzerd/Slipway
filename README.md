@@ -46,6 +46,11 @@ dotnet workload install android
 ./scripts/android emulator -port 5562 -no-snapshot -gpu swiftshader
 ```
 
+Every local build signs with the debug key committed at
+`android/keystores/debug.keystore`, so builds from different machines update each
+other on a device. The key is safe to commit because it only has to match; it must
+never sign a published build.
+
 Debug builds JIT-compile managed code and Release builds AOT-compile it, so judge
 scrolling and animation performance on a Release build. It signs with the same debug
 key as `./scripts/android build`, so it installs over a debug build:

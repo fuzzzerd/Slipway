@@ -14,3 +14,5 @@ Thumbs.db
 # Local Android signing keys
 *.keystore
 *.jks
+# The debug key is shared on purpose so local builds from every machine update each other
+!android/keystores/debug.keystore
