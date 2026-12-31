@@ -8,6 +8,11 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <SupportedOSPlatformVersion>30</SupportedOSPlatformVersion>
     <ApplicationId>org.slipway.launcher</ApplicationId>
+    <!-- Debug builds install alongside the release app under their own name and id. -->
+    <ApplicationId Condition="'$(Configuration)' == 'Debug'">$(ApplicationId).debug</ApplicationId>
+    <ApplicationTitle>Slipway</ApplicationTitle>
+    <ApplicationTitle Condition="'$(Configuration)' == 'Debug'">Slipway Debug</ApplicationTitle>
+    <AndroidManifestPlaceholders>app_name=$(ApplicationTitle)</AndroidManifestPlaceholders>
     <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
     <AndroidPackageFormats>apk</AndroidPackageFormats>
     <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>

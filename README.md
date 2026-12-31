@@ -46,14 +46,17 @@ dotnet workload install android
 ./scripts/android emulator -port 5562 -no-snapshot -gpu swiftshader
 ```
 
-Every local build signs with the debug key committed at
+Debug builds install as **Slipway Debug** (`org.slipway.launcher.debug`), next to
+the release app, so you can keep a release as your launcher while testing a local
+build. Every local build signs with the debug key committed at
 `android/keystores/debug.keystore`, so builds from different machines update each
 other on a device. The key is safe to commit because it only has to match; it must
 never sign a published build.
 
 Debug builds JIT-compile managed code and Release builds AOT-compile it, so judge
-scrolling and animation performance on a Release build. It signs with the same debug
-key as `./scripts/android build`, so it installs over a debug build:
+scrolling and animation performance on a Release build. A local Release build uses
+the same application id as a published release but a different signing key, so it
+cannot install over one; uninstall the release first:
 
 ```sh
 dotnet build android/Slipway.Android.csproj -c Release \

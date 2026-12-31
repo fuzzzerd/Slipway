@@ -21,5 +21,5 @@
     <intent><action android:name="android.intent.action.MAIN" /><category android:name="com.anddoes.launcher.THEME" /></intent>
     <intent><action android:name="android.intent.action.MAIN" /><category android:name="com.teslacoilsw.launcher.THEME" /></intent>
   </queries>
-  <application android:label="Slipway" android:allowBackup="false" android:usesCleartextTraffic="false" />
+  <application android:label="${app_name}" android:allowBackup="false" android:usesCleartextTraffic="false" />
 </manifest>

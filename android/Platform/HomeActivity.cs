@@ -13,7 +13,6 @@ namespace Slipway.Platform;
 // Keep the component registered by earlier builds when the managed namespace changes.
 [Activity(
     Name = "crc641faaffec933aab4c.HomeActivity",
-    Label = "Slipway",
     Exported = true,
     LaunchMode = Android.Content.PM.LaunchMode.SingleTask,
     ConfigurationChanges = ConfigChanges.UiMode,

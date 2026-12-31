@@ -5,7 +5,7 @@ using Android.Util;
 namespace Slipway.Platform;
 
 // Android stores accepted pins; the catalog discovers them on refresh.
-[Activity(Name = "crc641faaffec933aab4c.ConfirmPinShortcutActivity", Label = "Slipway", Exported = true,
+[Activity(Name = "crc641faaffec933aab4c.ConfirmPinShortcutActivity", Exported = true,
     Theme = "@android:style/Theme.Material.Dialog.Alert")]
 [IntentFilter([LauncherApps.ActionConfirmPinShortcut], Categories = [Intent.CategoryDefault])]
 public sealed class ConfirmPinShortcutActivity : Activity

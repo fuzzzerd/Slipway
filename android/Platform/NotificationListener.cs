@@ -11,7 +11,8 @@ namespace Slipway.Platform;
 [IntentFilter(["android.service.notification.NotificationListenerService"])]
 public sealed class NotificationListener : NotificationListenerService
 {
-    // Android stores the user's notification access grant against this component name.
+    // Android stores the user's notification access grant against this component name. Only the class half is
+    // fixed here; the package half comes from the running app, so debug builds register it under their own id.
     internal const string ComponentClassName = "org.slipway.launcher.NotificationDotListener";
 
     private SlipwayApplication App => (SlipwayApplication)Application!;

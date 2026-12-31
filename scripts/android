@@ -15,7 +15,7 @@ else
 fi
 
 project=android/Slipway.Android.csproj
-apk=android/bin/Debug/net10.0-android36.0/org.slipway.launcher-Signed.apk
+apk=android/bin/Debug/net10.0-android36.0/org.slipway.launcher.debug-Signed.apk
 adb="$ANDROID_HOME/platform-tools/adb"
 cmdline_tools="$ANDROID_HOME/cmdline-tools/latest/bin"
 avd=SLIPWAY_API_36
