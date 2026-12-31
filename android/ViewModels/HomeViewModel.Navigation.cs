@@ -77,6 +77,16 @@ internal sealed partial class HomeViewModel
         }
     }
 
+    [RelayCommand] private void OpenAppList()
+    {
+        // Swiping up is a Home shortcut for the list's first group. Elsewhere the same motion is
+        // only scrolling, and a list with no groups cannot be opened.
+        if (CanUseList && State.IsHome && AppList.Groups is [var first, ..])
+        {
+            Navigate(new HomeState(first, "") { Slots = State.Slots });
+        }
+    }
+
     private void Navigate(HomeState next, bool refresh = false)
     {
         // Letters share one scrollable list. The view clips it during a preview.

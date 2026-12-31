@@ -1,7 +1,5 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Input;
-using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -14,9 +12,9 @@ public partial class HomeView : UserControl
     private Vector origin;
     private Vector favorites;
     private HomeState previous = new();
-    private Point? swipe;
     private string? actionEntryId;
     internal event Action? SwipeDown;
+    internal event Action? SwipeUp;
     internal event Action? Tick;
 
     public HomeView()
@@ -29,29 +27,12 @@ public partial class HomeView : UserControl
             host.TransparencyLevelHint = [WindowTransparencyLevel.Transparent];
         };
         Rail.Tick += () => Tick?.Invoke();
-        AddHandler(PointerPressedEvent, (_, e) =>
+        Swipes.Swiped += direction => (direction switch
         {
-            var point = e.GetPosition(this);
-            swipe = !SearchBox.IsVisible && Scroller.Offset.Y <= 0 && point.X < Bounds.Width - Rail.Width ? point : null;
-        }, RoutingStrategies.Tunnel);
-        AddHandler(PointerMovedEvent, (_, e) =>
-        {
-            if (swipe is not { } start)
-            {
-                return;
-            }
-
-            var delta = e.GetPosition(this) - start;
-            if (delta.Y > 64 && delta.Y > Math.Abs(delta.X) * 2)
-            {
-                swipe = null;
-                SwipeDown?.Invoke();
-            }
-            else if (delta.Y < -10 || Math.Abs(delta.X) > 40)
-            {
-                swipe = null;
-            }
-        }, RoutingStrategies.Tunnel);
+            SwipeDirection.Down => SwipeDown,
+            SwipeDirection.Up => SwipeUp,
+            _ => null
+        })?.Invoke();
     }
 
     private void ActionsChanged(object? sender, EventArgs e)
@@ -148,5 +129,9 @@ public partial class HomeView : UserControl
         return new Vector(0, Math.Max(0, top - inset));
     }
 
-    internal void CancelGesture() => Rail.Cancel();
+    internal void CancelGesture()
+    {
+        Rail.Cancel();
+        Swipes.Cancel();
+    }
 }

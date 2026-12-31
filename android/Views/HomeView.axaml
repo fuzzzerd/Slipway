@@ -19,6 +19,10 @@
       <TextBox x:Name="SearchBox" IsVisible="{Binding State.Searching}" PlaceholderText="Search apps"
                Text="{Binding Query, Mode=TwoWay}" FontSize="18" Margin="0,0,0,8" />
       <Grid Grid.Row="1" RowDefinitions="Auto,*">
+        <Grid.GestureRecognizers>
+          <!-- Below the search box and left of the rail, so neither takes part in swipes. -->
+          <views:SwipeRecognizer x:Name="Swipes" Directions="Up,Down" IsEnabled="{Binding !State.Searching}" />
+        </Grid.GestureRecognizers>
         <views:GlancesView Margin="4,4,-40,6" IsVisible="{Binding State.IsHome}" />
         <ScrollViewer Grid.Row="1" x:Name="Scroller" VerticalScrollBarVisibility="Hidden"
                       DataContext="{Binding State}" DataContextChanged="ViewportChanged">
