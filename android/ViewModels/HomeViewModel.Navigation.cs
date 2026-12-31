@@ -89,8 +89,8 @@ internal sealed partial class HomeViewModel
 
     private void Navigate(HomeState next, bool refresh = false)
     {
-        // Letters share one scrollable list. The view clips it during a preview.
-        var reuse = !refresh && State.Browsing && next.Browsing && State.IsWork == next.IsWork;
+        // Groups share one scrollable list. The view clips it during a preview.
+        var reuse = !refresh && State.Browsing && next.Browsing;
         var rows = reuse ? State.Rows : BuildRows(next);
         var queryChanged = Query != next.Query;
         State = next with { Rows = rows };

@@ -59,9 +59,6 @@ internal sealed class LauncherList
         Groups = groups.Keys.OrderBy(group => group switch { Work => char.MinValue, "#" => char.MaxValue, _ => group[0] }).ToArray();
     }
 
-    internal IEnumerable<string> VisibleGroups(bool work) =>
-        work ? [Work] : Groups.Where(group => group != Work);
-
     private static string Initial(string label)
     {
         var normalized = label.TrimStart().Normalize(NormalizationForm.FormD);

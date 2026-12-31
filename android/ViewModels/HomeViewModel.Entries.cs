@@ -44,7 +44,7 @@ internal sealed partial class HomeViewModel
         {
             var rows = new List<EntryRowModel>();
             var list = AppList;
-            foreach (var group in list.VisibleGroups(state.IsWork))
+            foreach (var group in list.Groups)
             {
                 var title = group switch { LauncherList.Work => "Work apps", "#" => "Numbers & other", _ => group };
                 rows.Add(new(title, group));

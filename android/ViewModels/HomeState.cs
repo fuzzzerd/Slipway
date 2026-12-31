@@ -16,7 +16,6 @@ internal sealed record HomeState(string? Destination = null, string Query = "", 
     public string? Selected => Preview ?? Destination;
     public bool IsHome => Selected is null;
     public bool Searching => Selected == Search;
-    internal bool IsWork => Selected == LauncherList.Work;
     internal bool Browsing => !IsHome && !Searching;
 
     internal HomeState Refresh(IReadOnlyList<string> groups)
@@ -25,7 +24,7 @@ internal sealed record HomeState(string? Destination = null, string Query = "", 
         if (destination is not (null or Search) && !groups.Contains(destination))
         {
             // A missing Work profile must not silently switch to personal apps.
-            destination = destination == LauncherList.Work ? null : groups.FirstOrDefault(group => group != LauncherList.Work);
+            destination = destination == LauncherList.Work ? null : groups.FirstOrDefault();
         }
 
         // Keep the fixed touch targets throughout a preview gesture.
