@@ -154,6 +154,9 @@
             <CheckBox IsChecked="{Binding Settings.SwipeDownForNotifications, Mode=TwoWay}">
               <TextBlock Text="Swipe down for notifications" TextWrapping="Wrap" />
             </CheckBox>
+            <CheckBox IsChecked="{Binding Settings.SwipeUpForAppList, Mode=TwoWay}">
+              <TextBlock Text="Swipe up for app list" TextWrapping="Wrap" />
+            </CheckBox>
             <CheckBox Content="Separate Work apps" IsChecked="{Binding Settings.SeparateWorkApps, Mode=TwoWay}" />
           </StackPanel>
         </Border>

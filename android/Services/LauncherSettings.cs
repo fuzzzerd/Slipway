@@ -33,6 +33,7 @@ internal sealed class LauncherSettings : Java.Lang.Object, INotifyPropertyChange
     public bool ShowListIcons { get => Flag(true); set => Write(value); }
     public bool ShowWallpaper { get => Flag(true); set => Write(value); }
     public bool SwipeDownForNotifications { get => Flag(true); set => Write(value); }
+    public bool SwipeUpForAppList { get => Flag(true); set => Write(value); }
     public bool SeparateWorkApps { get => Flag(false); set => Write(value); }
     public bool SuppressFavoriteInstructions { get => Flag(false); set => Write(value); }
 

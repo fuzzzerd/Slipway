@@ -50,6 +50,7 @@ public sealed class HomeActivity : LauncherActivity
         Model.OpenSettings += OpenSettings;
         Model.OpenWellbeing += OpenWellbeing;
         Home.SwipeDown += ExpandNotifications;
+        Home.SwipeUp += OpenAppList;
         Home.Tick += Tick;
     }
 
@@ -57,6 +58,7 @@ public sealed class HomeActivity : LauncherActivity
     {
         Home.CancelGesture();
         Home.SwipeDown -= ExpandNotifications;
+        Home.SwipeUp -= OpenAppList;
         Home.Tick -= Tick;
         Model.PaletteChanged -= ApplyTheme;
         Model.OpenSettings -= OpenSettings;
@@ -112,6 +114,14 @@ public sealed class HomeActivity : LauncherActivity
         catch (Java.Lang.Exception error) when (error is Java.Lang.ReflectiveOperationException or Java.Lang.SecurityException)
         {
             Android.Util.Log.Warn(nameof(HomeActivity), $"Android could not open the notification shade: {error.Message}");
+        }
+    }
+
+    private void OpenAppList()
+    {
+        if (Model.Settings.SwipeUpForAppList)
+        {
+            Model.OpenAppListCommand.Execute(null);
         }
     }
 
